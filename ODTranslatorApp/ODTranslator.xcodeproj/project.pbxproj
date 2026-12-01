@@ -18,6 +18,7 @@
   B000003 = {isa = PBXBuildFile; fileRef = F000003; };
   F000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
   B000004 = {isa = PBXBuildFile; fileRef = F000004; };
+  B000005 = {isa = PBXBuildFile; fileRef = F000005; };
   F000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedRequestStore.swift; sourceTree = "<group>"; };
   F000006 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
   B000006 = {isa = PBXBuildFile; fileRef = F000006; };
