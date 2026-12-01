@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "ODT",
+  "version": "1.0.0",
+  "description": "ترجمة الصفحات بمحرك Apple on-device",
+  "permissions": [
+    "nativeMessaging",
+    "activeTab",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "ترجمة الصفحة",
+    "default_popup": "popup.html"
+  }
+}

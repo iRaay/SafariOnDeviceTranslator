@@ -22,6 +22,13 @@
   F000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedRequestStore.swift; sourceTree = "<group>"; };
   F000006 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
   B000006 = {isa = PBXBuildFile; fileRef = F000006; };
+  F000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+  F000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedRequestStore.swift; sourceTree = "<group>"; };
+  F000009 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+  F00000A = {isa = PBXFileReference; lastKnownFileType = folder; path = Resources; sourceTree = "<group>"; };
+  B000007 = {isa = PBXBuildFile; fileRef = F000007; };
+  B000008 = {isa = PBXBuildFile; fileRef = F000008; };
+  B000009 = {isa = PBXBuildFile; fileRef = F00000A; };
   000000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ODTranslator.app; sourceTree = BUILT_PRODUCTS_DIR; };
   000000000000000000000008 = {isa = PBXGroup; children = (
     F000001,
@@ -31,8 +38,9 @@
     F000005,
     F000006,
   ); path = ODTranslator; sourceTree = "<group>"; };
-  000000000000000000000009 = {isa = PBXGroup; children = (000000000000000000000008, 00000000000000000000000A); sourceTree = "<group>"; };
+  000000000000000000000009 = {isa = PBXGroup; children = (000000000000000000000008, 000000000000000000000016, 00000000000000000000000A); sourceTree = "<group>"; };
   00000000000000000000000A = {isa = PBXGroup; children = (000000000000000000000007,); name = Products; sourceTree = "<group>"; };
+  000000000000000000000016 = {isa = PBXGroup; children = (F000007, F000008, F000009, F00000A); path = ODTranslatorSafariExtension; sourceTree = "<group>"; };
   00000000000000000000000B = {isa = PBXSourcesBuildPhase; files = (
     B000001,
     B000002,
@@ -51,5 +59,12 @@
   000000000000000000000012 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Debug; };
   000000000000000000000013 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Release; };
   000000000000000000000014 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000012, 000000000000000000000013); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-  000000000000000000000015 = {isa = PBXProject; buildConfigurationList = 000000000000000000000014; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 000000000000000000000009; productRefGroup = 00000000000000000000000A; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000011); };
+  000000000000000000000017 = {isa = PBXSourcesBuildPhase; files = (B000007, B000008); runOnlyForDeploymentPostprocessing = 0; };
+  000000000000000000000018 = {isa = PBXResourcesBuildPhase; files = (B000009,); runOnlyForDeploymentPostprocessing = 0; };
+  000000000000000000000019 = {isa = PBXFrameworksBuildPhase; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  00000000000000000000001A = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = com.example.ODTranslator.SafariExtension; PRODUCT_NAME = ODT; INFOPLIST_FILE = ODTranslatorSafariExtension/Info.plist; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 18.0; TARGETED_DEVICE_FAMILY = "1,2"; SDKROOT = iphoneos; }; name = Debug; };
+  00000000000000000000001B = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = com.example.ODTranslator.SafariExtension; PRODUCT_NAME = ODT; INFOPLIST_FILE = ODTranslatorSafariExtension/Info.plist; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 18.0; TARGETED_DEVICE_FAMILY = "1,2"; SDKROOT = iphoneos; }; name = Release; };
+  00000000000000000000001C = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000001A, 00000000000000000000001B); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  00000000000000000000001D = {isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000001C; buildPhases = (000000000000000000000017, 000000000000000000000019, 000000000000000000000018); buildRules = (); dependencies = (); name = ODTranslatorSafariExtension; productName = ODT; productType = "com.apple.product-type.app-extension"; };
+  000000000000000000000015 = {isa = PBXProject; buildConfigurationList = 000000000000000000000014; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 000000000000000000000009; productRefGroup = 00000000000000000000000A; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000011, 00000000000000000000001D); };
 }; rootObject = 000000000000000000000015; }
