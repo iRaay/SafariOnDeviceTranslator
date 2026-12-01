@@ -5,9 +5,9 @@
 ## المكونات
 
 - **Safari Web Extension:** ترجمة نصوص صفحات الويب مباشرة.
-- **تطبيق iOS مستقل:** إدخال النص أو لصقه وترجمته on-device.
-- **Share Extension:** إرسال نص محدد من Safari إلى التطبيق.
-- **App Groups:** مشاركة النص والإعدادات بين التطبيق والإضافة.
+- **تطبيق iOS مستقل:** يستقبل طلبات الترجمة ويترجمها بمحرك Apple on-device.
+- **مسار iOS عبر App Groups:** تحفظ الإضافة الطلب، يترجمه التطبيق، ثم تعود النتائج إلى Safari تلقائياً.
+- **App Groups وURL Scheme:** الجسر بين الإضافة والتطبيق (`odtranslator://`).
 
 ## المتطلبات
 
@@ -26,8 +26,9 @@ SafariOnDeviceTranslator/
 ├── ODTranslator/              # تطبيق iOS المستقل
 │   ├── ContentView.swift
 │   ├── ODTranslatorApp.swift
-│   ├── ShareViewController.swift
-│   └── IOS_APP_ARCHITECTURE.md
+│   ├── SharedRequestStore.swift
+│   ├── PendingRequestHandler.swift
+│   └── IOS_APP_SAFARI_ARCHITECTURE.md
 └── ARCHITECTURE.md
 ```
 
@@ -43,13 +44,23 @@ SafariOnDeviceTranslator/
 
 1. أنشئ مشروع **iOS App** بـ SwiftUI باسم `ODTranslator`.
 2. أضف ملفات مجلد `ODTranslator` إلى Target التطبيق.
-3. أضف Target من نوع **Share Extension** باسم `ODTranslatorShare`.
-4. أضف `ShareViewController.swift` إلى Target المشاركة.
-5. فعّل App Group نفسه لجميع الـ Targets:
-   `group.com.yourname.odtranslator`
-6. أضف إعدادات `NSExtensionActivationRule` الموضحة في
-   [`ODTranslator/IOS_APP_ARCHITECTURE.md`](ODTranslator/IOS_APP_ARCHITECTURE.md).
-7. شغّل على iPhone بنظام iOS 18 أو أحدث.
+3. فعّل App Groups للتطبيق والإضافة باستخدام المجموعة نفسها:
+   `group.com.yourname.odtranslator`.
+4. أضف `SharedRequestStore.swift` إلى Target التطبيق والإضافة.
+5. أضف URL Scheme باسم `odtranslator` إلى التطبيق.
+6. اربط `PendingRequestHandler.swift` بالتطبيق لمعالجة الطلبات القادمة من Safari.
+7. راجع إعدادات `NSExtensionActivationRule` و`onOpenURL` في
+   [`ODTranslator/IOS_APP_SAFARI_ARCHITECTURE.md`](ODTranslator/IOS_APP_SAFARI_ARCHITECTURE.md).
+8. شغّل على iPhone بنظام iOS 18 أو أحدث.
+
+## دورة الترجمة على iPhone
+
+1. يحدد المستخدم نصوص الصفحة ويبدأ الترجمة من إضافة Safari.
+2. تنشئ الإضافة طلباً وتحفظه في App Group.
+3. يظهر Banner يفتح التطبيق عبر `odtranslator://`.
+4. يترجم التطبيق الدفعات باستخدام `TranslationSession`.
+5. تُحفظ النتائج في App Group وتستقصي الإضافة عنها كل 1.5 ثانية.
+6. تستبدل الإضافة النصوص الأصلية بالنتائج داخل الصفحة.
 
 ## اللغات والحزم دون اتصال
 
@@ -63,4 +74,4 @@ SafariOnDeviceTranslator/
 للتفاصيل التقنية راجع:
 
 - [معمارية إضافة Safari](ARCHITECTURE.md)
-- [معمارية تطبيق iOS](ODTranslator/IOS_APP_ARCHITECTURE.md)
+- [معمارية التكامل بين iOS وSafari](ODTranslator/IOS_APP_SAFARI_ARCHITECTURE.md)
