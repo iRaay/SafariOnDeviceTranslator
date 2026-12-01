@@ -25,6 +25,14 @@ final class TranslationEngine {
         defaults?.set(targetLanguage, forKey: "target")
     }
 
+    func swapLanguages() {
+        guard sourceLanguage != "auto" else { return }
+        let previousSource = sourceLanguage
+        sourceLanguage = targetLanguage
+        targetLanguage = previousSource
+        saveLanguages()
+    }
+
     func configuration() -> TranslationSession.Configuration {
         if sourceLanguage == "auto" {
             return .init(target: .init(identifier: targetLanguage))
@@ -96,9 +104,18 @@ struct ContentView: View {
     private var languagePicker: some View {
         HStack(spacing: 10) {
             LanguageMenu(title: "من", selection: $engine.sourceLanguage, languages: languages)
-            Image(systemName: "arrow.left.arrow.right")
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(.secondary)
+            Button {
+                withAnimation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.8)) {
+                    engine.swapLanguages()
+                }
+            } label: {
+                Image(systemName: "arrow.left.arrow.right")
+                    .font(.footnote.weight(.bold))
+                    .frame(width: 44, height: 44)
+                    .background(.background, in: Circle())
+            }
+            .disabled(engine.sourceLanguage == "auto")
+            .accessibilityLabel("تبديل اللغات")
             LanguageMenu(title: "إلى", selection: $engine.targetLanguage, languages: languages.filter { $0.0 != "auto" })
         }
         .onChange(of: engine.sourceLanguage) { _, _ in engine.saveLanguages() }
@@ -116,6 +133,7 @@ struct ContentView: View {
                 }
                 .font(.caption.weight(.medium))
                 .buttonStyle(.borderless)
+                .accessibilityHint("يلصق النص الموجود في الحافظة")
             }
             TextEditor(text: $engine.input)
                 .focused($inputFocused)
