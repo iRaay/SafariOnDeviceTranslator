@@ -1,0 +1,6 @@
+(() => {
+  const SKIP = new Set(['SCRIPT','STYLE','NOSCRIPT','CODE','PRE','TEXTAREA','INPUT','SVG','IFRAME']); let busy = false;
+  function nodes() { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode(n) { const p=n.parentElement; return p && !SKIP.has(p.tagName) && !p.closest('[data-odt-done]') && n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }}); const a=[]; while(w.nextNode()) a.push(w.currentNode); return a; }
+  async function translate() { if(busy)return; busy=true; try { const ns=nodes(), sep=' ⟦⟧ ', batch=30, chunks=[]; for(let i=0;i<ns.length;i+=batch) chunks.push(ns.slice(i,i+batch).map(n=>n.textContent.trim()).join(sep)); const s=await browser.storage.local.get(['target','source']); const r=await browser.runtime.sendMessage({type:'translateBatch',chunks,target:s.target||'ar',source:s.source||'auto'}); if(!r?.ok)throw Error(r?.error||'native failure'); let i=0; for(const t of r.chunks){t.split(sep).forEach((x,j)=>{if(ns[i+j]&&x!=null){ns[i+j].data=x;ns[i+j].parentElement.setAttribute('data-odt-done','1');}});i+=batch;} } catch(e){console.error('[ODT]',e)} finally{busy=false} }
+  browser.runtime.onMessage.addListener(m=>{if(m.type==='doTranslate')translate(); if(m.type==='reset')document.querySelectorAll('[data-odt-done]').forEach(e=>e.removeAttribute('data-odt-done'));});
+})();
