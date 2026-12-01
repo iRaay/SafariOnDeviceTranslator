@@ -1,0 +1,50 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = { };
+ objectVersion = 56;
+ objects = {
+  PRJROOT = 000000000000000000000001;
+  TARGET = 000000000000000000000002;
+  SOURCES = 000000000000000000000003;
+  PRODUCTS = 000000000000000000000004;
+  GROUP = 000000000000000000000005;
+  APP = 000000000000000000000006;
+  F000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+  B000001 = {isa = PBXBuildFile; fileRef = F000001; };
+  F000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ODTranslatorApp.swift; sourceTree = "<group>"; };
+  B000002 = {isa = PBXBuildFile; fileRef = F000002; };
+  F000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingRequestHandler.swift; sourceTree = "<group>"; };
+  B000003 = {isa = PBXBuildFile; fileRef = F000003; };
+  F000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+  B000004 = {isa = PBXBuildFile; fileRef = F000004; };
+  F000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedRequestStore.swift; sourceTree = "<group>"; };
+  B000005 = {isa = PBXBuildFile; fileRef = F000005; };
+  000000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ODTranslator.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  000000000000000000000008 = {isa = PBXGroup; children = (
+    F000001,
+    F000002,
+    F000003,
+    F000004,
+    F000005,
+  ); path = ODTranslator; sourceTree = "<group>"; };
+  000000000000000000000009 = {isa = PBXGroup; children = (000000000000000000000008, 00000000000000000000000A); sourceTree = "<group>"; };
+  00000000000000000000000A = {isa = PBXGroup; children = (000000000000000000000007,); name = Products; sourceTree = "<group>"; };
+  00000000000000000000000B = {isa = PBXSourcesBuildPhase; files = (
+    B000001,
+    B000002,
+    B000003,
+    B000004,
+    B000005,
+  ); runOnlyForDeploymentPostprocessing = 0; };
+  00000000000000000000000C = {isa = PBXFrameworksBuildPhase; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  00000000000000000000000D = {isa = PBXResourcesBuildPhase; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  00000000000000000000000E = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = com.example.ODTranslator; INFOPLIST_KEY_CFBundleDisplayName = "OD Translator"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 18.0; TARGETED_DEVICE_FAMILY = "1,2"; SDKROOT = iphoneos; GENERATE_INFOPLIST_FILE = YES; }; name = Debug; };
+  00000000000000000000000F = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = com.example.ODTranslator; INFOPLIST_KEY_CFBundleDisplayName = "OD Translator"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 18.0; TARGETED_DEVICE_FAMILY = "1,2"; SDKROOT = iphoneos; GENERATE_INFOPLIST_FILE = YES; SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule"; }; name = Release; };
+  000000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000E, 00000000000000000000000F); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  000000000000000000000011 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000010; buildPhases = (00000000000000000000000B, 00000000000000000000000C, 00000000000000000000000D); buildRules = (); dependencies = (); name = ODTranslator; productName = ODTranslator; productReference = 000000000000000000000007; productType = "com.apple.product-type.application"; };
+  000000000000000000000012 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Debug; };
+  000000000000000000000013 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Release; };
+  000000000000000000000014 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000012, 000000000000000000000013); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  000000000000000000000015 = {isa = PBXProject; buildConfigurationList = 000000000000000000000014; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 000000000000000000000009; productRefGroup = 00000000000000000000000A; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000011); };
+}; rootObject = 000000000000000000000015; }
